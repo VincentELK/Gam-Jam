@@ -1,16 +1,15 @@
-require "const"
 
-local player = {
-    width = PLAYER_WIDTH,
-    height = PLAYER_HEIGHT,
-    speed = PLAYER_SPEED,
-    x = SCREEN_WIDTH / 2 - PLAYER_WIDTH / 2,
-    y = SCREEN_HEIGHT - PLAYER_HEIGHT,
-
-}
+local player = {}
 
 function player.load()
-
+    player.width = PLAYER_WIDTH
+    player.height = PLAYER_HEIGHT
+    player.hit_box_radius = 20
+    player.speed = PLAYER_SPEED
+    player.x = SCREEN_WIDTH / 2 - PLAYER_WIDTH / 2
+    player.y = SCREEN_HEIGHT - PLAYER_HEIGHT
+    player.ox = PLAYER_WIDTH / 2
+    player.oy = PLAYER_HEIGHT / 2
 end
 
 function player.update(dt)
@@ -27,7 +26,7 @@ function player.update(dt)
 end
 
 function player.draw()
-    love.graphics.circle("line", player.x, player.y, player.width, player.height)
+    love.graphics.circle("line", player.x, player.y, player.hit_box_radius)
 end
 
 return player

@@ -1,4 +1,8 @@
 require "const"
+
+io.stdout:setvbuf('no')
+love.graphics.setDefaultFilter("nearest")
+
 local player = require("player")
 local entities = require("entities")
 

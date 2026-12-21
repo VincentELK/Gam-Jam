@@ -3,7 +3,7 @@ local entitiesList = {}
 
 function entities.load()
     entities.type = { "drop", "obstacle" }
-    entities.radius = 10
+    entities.radius = 15
     entities.speed = 200
     entities.move = true
     entities.can_collide = false

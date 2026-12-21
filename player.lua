@@ -1,4 +1,3 @@
-
 local player = {}
 
 function player.load()
@@ -22,6 +21,10 @@ function player.update(dt)
         player.x = player.x + player.speed * dt
     elseif love.keyboard.isDown("left") then
         player.x = player.x - player.speed * dt
+    end
+
+    if player.y + player.hit_box_radius >= SCREEN_HEIGHT then
+        player.y = SCREEN_HEIGHT - player.hit_box_radius
     end
 end
 

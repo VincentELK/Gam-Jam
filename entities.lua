@@ -10,6 +10,29 @@ function entities.load()
     entities.timer = 0
     entities.freq = 3
     entities.sprite_sheet = love.graphics.newImage("assets/sprite_sheet.png")
+
+    local sprite_sheet_with, sprite_sheet_height =
+        entities.sprite_sheet:getDimensions()
+
+    entities.quads = {}
+
+    local w, h = 64, 64
+
+    for ligne = 0, 3 do
+        entities.quads[ligne] = {}
+
+        for col = 0, 4 do
+            local x = col * w
+            local y = ligne * h
+
+            entities.quads[ligne][col] = love.graphics.newQuad(
+                x, y,
+                w, h,
+                sprite_sheet_with,
+                sprite_sheet_height
+            )
+        end
+    end
 end
 
 function entities.createEntities()
@@ -51,6 +74,7 @@ function entities.update(dt)
 end
 
 function entities.draw()
+    local sheet_width, sheet_height = entities.sprite_sheet:getDimensions()
     for i = #entitiesList, 1, -1 do
         local draw_entity = entitiesList[i]
 
@@ -60,7 +84,22 @@ function entities.draw()
         if draw_entity.type == "obstacle" then
             love.graphics.circle(draw_entity.shape, draw_entity.x, draw_entity.y, draw_entity.radius)
         end
+
+        for ligne = 0, 3 do
+            for col = 0, 4 do
+                local w, h = 64, 64
+                love.graphics.draw(
+                    entities.sprite_sheet,
+                    entities.quads[ligne][col],
+                    col * w,
+                    ligne * h
+                )
+            end
+        end
     end
+    -- print --
+    love.graphics.print("sheet width: " .. sheet_width, 10, 20)
+    love.graphics.print("sheet eight: " .. sheet_height, 10, 40)
 end
 
 return entities
